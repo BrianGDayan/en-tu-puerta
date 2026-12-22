@@ -145,7 +145,7 @@ pantalla('/pedido/:id', { rol: 'operador', barra: 'pedidos' }, async ({ raiz, pa
   }
   await pintar();
   en(raiz, 'click', '[data-accion]', (_, b) => accionPedido(b, params.id, pintar));
-  alAviso((ev) => { if (String(ev.id) === params.id) pintar().catch(() => {}); });
+  alAviso((ev) => { if (ev.tipo === 'sondeo' || String(ev.id) === params.id) pintar().catch(() => {}); });
 });
 
 // ---------- Cargar un pedido que llegó por WhatsApp o por teléfono ----------

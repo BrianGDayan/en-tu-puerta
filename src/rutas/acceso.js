@@ -50,6 +50,7 @@ ruta('GET', '/api/inicio', { publica: true }, ({ usuario }) => ({
   eslogan: ESLOGAN,
   ciudad: CIUDAD,
   etapa_actual: ETAPA_ACTUAL,
+  sondeo: EN_VERCEL, // en Vercel las pantallas de pedidos se refrescan solas cada pocos segundos
   whatsapp: WHATSAPP_ATENCION,
   usuario: usuario ? datosDeCuenta(q('SELECT * FROM usuarios WHERE id = ?').get(usuario.id)) : null,
   barrios: q('SELECT id, nombre, etapa FROM barrios ORDER BY nombre').all().map((b) => ({ ...b, cubierto: b.etapa <= ETAPA_ACTUAL })),

@@ -228,7 +228,7 @@ pantalla('/', { rol: 'cliente', barra: 'inicio' }, async ({ raiz, vigente, alAvi
     if (t) ir(`#/buscar/${encodeURIComponent(t)}`);
   });
   en(raiz, 'click', '[data-pedir-lista]', (_, b) => pedirLista(listas.find((l) => String(l.id) === b.dataset.pedirLista)));
-  alAviso(async () => { try { const p = await traerPedidos(); if (vigente()) pintar(p); } catch { /* se reintenta */ } });
+  alAviso(async (ev) => { if (ev.tipo === 'sondeo') return; try { const p = await traerPedidos(); if (vigente()) pintar(p); } catch { /* se reintenta */ } });
 });
 
 async function pedirLista(l) {
@@ -628,7 +628,7 @@ pantalla('/pedido/:id', { rol: 'cliente', barra: 'pedidos' }, async ({ raiz, par
       if (vigente()) { p = r.pedido; pintar(); }
     } catch { /* se reintenta con el próximo aviso */ }
   };
-  alAviso((ev) => { if (ev.tipo === 'despertar' || ev.tipo === 'reconectado' || ev.id === p.id) refrescar(); });
+  alAviso((ev) => { if (ev.tipo === 'despertar' || ev.tipo === 'reconectado' || ev.tipo === 'sondeo' || ev.id === p.id) refrescar(); });
   // Respaldo por si se corta el canal de avisos.
   const reloj = setInterval(() => { if (ACTIVOS.includes(p.estado) && document.visibilityState === 'visible') refrescar(); }, 20000);
   alSalir(() => clearInterval(reloj));

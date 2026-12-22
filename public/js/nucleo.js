@@ -361,6 +361,11 @@ export function conectarAvisos() {
   canal.addEventListener('error', () => { seCorto = true; });
   canal.addEventListener('open', () => { if (seCorto) repartir({ tipo: 'reconectado' }); seCorto = false; });
 }
+// En internet (Vercel) los avisos en vivo pueden no llegar desde otra copia del servidor:
+// las pantallas de pedidos se ponen al día solas cada 8 segundos.
+setInterval(() => {
+  if (estado.sondeo && estado.usuario && document.visibilityState === 'visible') repartir({ tipo: 'sondeo' });
+}, 8000);
 // Al volver a la app (pantalla desbloqueada, otra pestaña) se refresca por si se perdió algún aviso.
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && estado.usuario) {
