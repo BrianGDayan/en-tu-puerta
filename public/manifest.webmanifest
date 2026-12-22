@@ -1,0 +1,12 @@
+{
+  "name": "En Tu Puerta",
+  "short_name": "En Tu Puerta",
+  "description": "Tus compras siempre a disposición. Compramos tus víveres y te los llevamos a tu casa.",
+  "lang": "es-AR",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2E6FD8",
+  "theme_color": "#2E6FD8",
+  "icons": [{ "src": "/icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
