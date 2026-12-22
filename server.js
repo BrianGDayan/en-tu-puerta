@@ -2,20 +2,12 @@
 import http from 'node:http';
 import os from 'node:os';
 import { atender } from './src/http.js';
-import { PUERTO, MODO_DEMO, NOMBRE_APP } from './src/config.js';
-import { gastarTiempo } from './src/auth.js';
+import { PUERTO, NOMBRE_APP } from './src/config.js';
+import { preparar } from './src/app.js';
 import { iniciarTareas } from './src/pedidos.js';
 import qrcode from './src/vendor/qrcode.mjs';
-import './src/rutas/acceso.js';
-import './src/rutas/cliente.js';
-import './src/rutas/repartidor.js';
-import './src/rutas/operaciones.js';
 
-if (MODO_DEMO) {
-  const { sembrar } = await import('./src/sembrar.js');
-  if (await sembrar()) console.log('Base nueva: se cargaron los datos de prueba.');
-}
-await gastarTiempo('calentar');
+if (await preparar()) console.log('Base nueva: se cargaron los datos de prueba.');
 iniciarTareas(); // libera entregas programadas y reasigna pedidos sin respuesta
 
 const servidor = http.createServer(atender);

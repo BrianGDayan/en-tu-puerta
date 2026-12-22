@@ -356,6 +356,10 @@ export function conectarAvisos() {
   if (!estado.usuario) return;
   canal = new EventSource('/api/avisos');
   canal.addEventListener('pedido', (e) => repartir({ tipo: 'pedido', ...JSON.parse(e.data) }));
+  // Si la conexión se cortó y volvió (en internet pasa cada tanto), las listas se ponen al día.
+  let seCorto = false;
+  canal.addEventListener('error', () => { seCorto = true; });
+  canal.addEventListener('open', () => { if (seCorto) repartir({ tipo: 'reconectado' }); seCorto = false; });
 }
 // Al volver a la app (pantalla desbloqueada, otra pestaña) se refresca por si se perdió algún aviso.
 document.addEventListener('visibilitychange', () => {

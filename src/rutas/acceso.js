@@ -3,7 +3,7 @@ import os from 'node:os';
 import { ruta, ErrorHttp } from '../http.js';
 import { q, tx, ahora } from '../db.js';
 import * as v from '../validar.js';
-import { LIMITES, MODO_DEMO, NOMBRE_APP, ESLOGAN, CIUDAD, ETAPA_ACTUAL, WHATSAPP_ATENCION, PUERTO } from '../config.js';
+import { LIMITES, MODO_DEMO, NOMBRE_APP, ESLOGAN, CIUDAD, ETAPA_ACTUAL, WHATSAPP_ATENCION, PUERTO, EN_VERCEL } from '../config.js';
 import {
   derivarClave, claveCoincide, gastarTiempo, abrirSesion, cerrarSesion,
   exigirSinBloqueo, anotarFallo, olvidarFallos,
@@ -147,7 +147,7 @@ ruta('GET', '/api/avisos', ({ req, res, usuario }) => {
 ruta('GET', '/api/celular', { publica: true }, ({ req }) => {
   const host = String(req.headers.host || '');
   const direcciones = [];
-  for (const lista of Object.values(os.networkInterfaces())) {
+  for (const lista of EN_VERCEL ? [] : Object.values(os.networkInterfaces())) {
     for (const red of lista || []) {
       if (red.family === 'IPv4' && !red.internal) direcciones.push(`http://${red.address}:${PUERTO}`);
     }

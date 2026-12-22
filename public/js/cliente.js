@@ -628,7 +628,7 @@ pantalla('/pedido/:id', { rol: 'cliente', barra: 'pedidos' }, async ({ raiz, par
       if (vigente()) { p = r.pedido; pintar(); }
     } catch { /* se reintenta con el próximo aviso */ }
   };
-  alAviso((ev) => { if (ev.tipo === 'despertar' || ev.id === p.id) refrescar(); });
+  alAviso((ev) => { if (ev.tipo === 'despertar' || ev.tipo === 'reconectado' || ev.id === p.id) refrescar(); });
   // Respaldo por si se corta el canal de avisos.
   const reloj = setInterval(() => { if (ACTIVOS.includes(p.estado) && document.visibilityState === 'visible') refrescar(); }, 20000);
   alSalir(() => clearInterval(reloj));

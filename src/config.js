@@ -4,13 +4,15 @@ import fs from 'node:fs';
 
 export const RAIZ = path.resolve(import.meta.dirname, '..');
 export const PUBLICO = path.join(RAIZ, 'public');
-export const DATOS = path.resolve(process.env.DATOS_DIR || path.join(RAIZ, 'datos'));
+// En Vercel solo se puede escribir en /tmp: la base vive ahí mientras dure la copia del servidor.
+export const EN_VERCEL = Boolean(process.env.VERCEL);
+export const DATOS = path.resolve(process.env.DATOS_DIR || (EN_VERCEL ? '/tmp/entupuerta' : path.join(RAIZ, 'datos')));
 export const PUERTO = Number(process.env.PORT) || 3000;
 export const PRODUCCION = process.env.NODE_ENV === 'production';
 // En modo demo se cargan datos de prueba y la pantalla de ingreso muestra las cuentas de ejemplo.
 export const MODO_DEMO = process.env.MODO_DEMO !== '0';
 // Activar solo si la app corre detrás de un proxy de confianza (Render, Railway, nginx).
-export const CONFIAR_PROXY = process.env.CONFIAR_PROXY === '1';
+export const CONFIAR_PROXY = process.env.CONFIAR_PROXY === '1' || EN_VERCEL;
 export const NOMBRE_APP = 'En Tu Puerta';
 export const ESLOGAN = 'Tus compras siempre a disposición';
 export const CIUDAD = 'San Salvador de Jujuy';

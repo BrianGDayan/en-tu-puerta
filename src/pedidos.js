@@ -344,6 +344,20 @@ export function repasarAsignaciones() {
   }
 }
 
+// En Vercel no hay un servidor siempre prendido: las mismas tareas corren al llegar cada pedido, como mucho cada 15 segundos.
+let ultimaRevision = 0;
+export function tareasSiCorresponde() {
+  const ahora = Date.now();
+  if (ahora - ultimaRevision < 15000) return;
+  ultimaRevision = ahora;
+  try {
+    liberarProgramados();
+    repasarAsignaciones();
+  } catch (e) {
+    console.error('[tareas]', e);
+  }
+}
+
 export function iniciarTareas() {
   const correr = () => {
     try {
