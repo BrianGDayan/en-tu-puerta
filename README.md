@@ -97,6 +97,13 @@ Cada paso dice qué diapositiva o actividad del TP complementa.
 - Configuración opcional por variables de entorno: `PORT`, `DATOS_DIR`, `ETAPA` (etapa de cobertura, 1 a 3), `WHATSAPP_ATENCION`, `ALIAS_COBRO`, `MODO_DEMO=0` (sin datos de prueba).
 - `Dockerfile` incluido por si se quiere publicar en un servicio con disco persistente.
 
+## Publicarla en Vercel
+
+1. En vercel.com/new, importá este repositorio. Dejá *Framework Preset* en **Other** y no pongas comando de build: `vercel.json` ya indica que los archivos públicos salen de `public/` y que `/api/...` va a la función `api/index.js`.
+2. Tocá **Deploy**. Al abrir la dirección que da Vercel, la app carga sola los datos de prueba.
+
+Límite a tener en cuenta: Vercel no mantiene un servidor siempre prendido. Cada vez que arranca una copia nueva, la app vuelve a los datos de prueba y hay que volver a ingresar; y si hay dos copias a la vez, dos celulares pueden no verse entre sí. Para una demo corta alcanza; para usarla de verdad hace falta una base compartida (por ejemplo Postgres en Neon).
+
 ## Diferencias que encontramos en el TP
 
 Al cargar las cuentas del TP en el sistema aparecieron algunos detalles para revisar antes del final:

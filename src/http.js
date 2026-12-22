@@ -78,7 +78,27 @@ setInterval(() => {
   for (const [ip, v] of ventanas) if (v.minuto !== minuto) ventanas.delete(ip);
 }, 60000).unref();
 
+// En Vercel, si sus ayudantes de Node están activos, el cuerpo ya viene leído en req.body.
+function cuerpoYaLeido(req) {
+  if (!Object.getOwnPropertyDescriptor(req, 'body') && !('body' in Object.getPrototypeOf(req))) return undefined;
+  let crudo;
+  try { crudo = req.body; } catch { throw new ErrorHttp(400, 'Los datos enviados no son válidos.'); }
+  if (crudo === undefined || crudo === null || crudo === '') return {};
+  if (Buffer.isBuffer(crudo) || typeof crudo === 'string') {
+    const texto = crudo.toString('utf8');
+    if (!texto) return {};
+    try { crudo = JSON.parse(texto); } catch { throw new ErrorHttp(400, 'Los datos enviados no son válidos.'); }
+  }
+  if (typeof crudo !== 'object' || Array.isArray(crudo)) throw new ErrorHttp(400, 'Los datos enviados no son válidos.');
+  return crudo;
+}
+
 function leerCuerpo(req, max) {
+  const yaLeido = cuerpoYaLeido(req);
+  if (yaLeido !== undefined) {
+    if (JSON.stringify(yaLeido).length > max) return Promise.reject(new ErrorHttp(413, 'Lo que enviaste es demasiado grande.'));
+    return Promise.resolve(yaLeido);
+  }
   return new Promise((resolver, rechazar) => {
     const declarado = Number(req.headers['content-length'] || 0);
     if (declarado > max) return rechazar(new ErrorHttp(413, 'Lo que enviaste es demasiado grande.'));
